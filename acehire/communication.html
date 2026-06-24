@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communication Skills - ACE&HIRE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #8b5cf6;
+            --secondary-color: #7c3aed;
+            --light-color: #f8fafc;
+            --dark-color: #1e293b;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+            min-height: 100vh;
+            color: var(--dark-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            padding: 10px 20px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #e2e8f0;
+            transform: translateX(-5px);
+        }
+
+        .page-title {
+            text-align: center;
+        }
+
+        .page-title h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .page-title p {
+            color: #64748b;
+        }
+
+        /* Module Content */
+        .module-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .module-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Practice Section */
+        .practice-section, .resources-section {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            color: var(--dark-color);
+        }
+
+        .section-title i {
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Interview Questions */
+        .question-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .question-card h3 {
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .question-card p {
+            color: #64748b;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .record-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .record-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Recording Interface */
+        .recording-interface {
+            background: #f1f5f9;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .recording-interface.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .timer {
+            font-size: 2rem;
+            text-align: center;
+            margin: 10px 0;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .control-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .start-btn {
+            background: #10b981;
+            color: white;
+        }
+
+        .stop-btn {
+            background: #ef4444;
+            color: white;
+        }
+
+        .play-btn {
+            background: #3b82f6;
+            color: white;
+        }
+
+        /* Resources List */
+        .resources-list {
+            list-style: none;
+        }
+
+        .resource-item {
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s;
+        }
+
+        .resource-item:hover {
+            transform: translateX(10px);
+            background: #e2e8f0;
+        }
+
+        .resource-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .resource-content h4 {
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+
+        .resource-content p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </a>
+            <div class="page-title">
+                <h1>Communication Skills Enhancement</h1>
+                <p>Practice and improve your interview communication skills</p>
+            </div>
+            <div style="width: 120px;"></div> <!-- Spacer for alignment -->
+        </div>
+
+        <!-- Module Content -->
+        <div class="module-content">
+            <!-- Practice Section -->
+            <div class="practice-section">
+                <div class="section-title">
+                    <i class="fas fa-microphone"></i>
+                    <h2>Practice Interview Questions</h2>
+                </div>
+
+                <div class="question-card">
+                    <h3>Tell me about yourself</h3>
+                    <p>A common opening question in interviews. Practice giving a concise 2-minute summary of your background, education, and career goals.</p>
+                    <button class="record-btn" onclick="startPractice(1)">
+                        <i class="fas fa-microphone"></i> Practice Answer
+                    </button>
+                </div>
+
+                <div class="question-card">
+                    <h3>Why should we hire you?</h3>
+                    <p>Focus on your unique value proposition. Highlight skills and experiences that match the job requirements.</p>
+                    <button class="record-btn" onclick="startPractice(2)">
+                        <i class="fas fa-microphone"></i> Practice Answer
+                    </button>
+                </div>
+
+                <div class="question-card">
+                    <h3>What are your strengths and weaknesses?</h3>
+                    <p>Be honest but strategic. Show self-awareness and how you're working on improving your weaknesses.</p>
+                    <button class="record-btn" onclick="startPractice(3)">
+                        <i class="fas fa-microphone"></i> Practice Answer
+                    </button>
+                </div>
+
+                <!-- Recording Interface -->
+                <div id="recordingInterface" class="recording-interface">
+                    <h3>Recording in Progress</h3>
+                    <div class="timer" id="timer">02:00</div>
+                    <p>Speak clearly and concisely. Try to keep your answer under 2 minutes.</p>
+                    
+                    <div class="controls">
+                        <button class="control-btn start-btn" onclick="startRecording()">
+                            <i class="fas fa-play"></i> Start Recording
+                        </button>
+                        <button class="control-btn stop-btn" onclick="stopRecording()">
+                            <i class="fas fa-stop"></i> Stop
+                        </button>
+                        <button class="control-btn play-btn" onclick="playRecording()">
+                            <i class="fas fa-volume-up"></i> Playback
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resources Section -->
+            <div class="resources-section">
+                <div class="section-title">
+                    <i class="fas fa-book-open"></i>
+                    <h2>Learning Resources</h2>
+                </div>
+
+                <ul class="resources-list">
+                    <li class="resource-item">
+                        <div class="resource-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h4>Interview Communication Basics</h4>
+                            <p>Video tutorial covering verbal and non-verbal communication skills</p>
+                        </div>
+                    </li>
+                    <li class="resource-item">
+                        <div class="resource-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h4>Common Interview Questions PDF</h4>
+                            <p>Downloadable PDF with 50+ common interview questions and sample answers</p>
+                        </div>
+                    </li>
+                    <li class="resource-item">
+                        <div class="resource-icon">
+                            <i class="fas fa-headphones"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h4>Pronunciation Practice</h4>
+                            <p>Audio exercises to improve pronunciation and fluency</p>
+                        </div>
+                    </li>
+                    <li class="resource-item">
+                        <div class="resource-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="resource-content">
+                            <h4>Body Language Guide</h4>
+                            <p>Learn about effective body language during interviews</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section">
+            <div class="section-title">
+                <i class="fas fa-chart-line"></i>
+                <h2>Your Progress</h2>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Questions Practiced</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">78%</div>
+                    <div class="stat-label">Confidence Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4.2</div>
+                    <div class="stat-label">Avg. Response Time (min)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">92%</div>
+                    <div class="stat-label">Completion Rate</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestion = 1;
+        let recording = false;
+        let timerInterval;
+        let timeLeft = 120; // 2 minutes in seconds
+
+        function startPractice(questionNum) {
+            currentQuestion = questionNum;
+            document.getElementById('recordingInterface').classList.add('active');
+            
+            // Reset timer
+            timeLeft = 120;
+            updateTimer();
+        }
+
+        function updateTimer() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function startRecording() {
+            if (recording) return;
+            
+            recording = true;
+            document.querySelector('.start-btn').innerHTML = '<i class="fas fa-pause"></i> Pause';
+            
+            // Start timer countdown
+            timerInterval = setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    updateTimer();
+                } else {
+                    stopRecording();
+                }
+            }, 1000);
+            
+            // Simulate recording start
+            console.log('Recording started for question', currentQuestion);
+        }
+
+        function stopRecording() {
+            recording = false;
+            clearInterval(timerInterval);
+            document.querySelector('.start-btn').innerHTML = '<i class="fas fa-play"></i> Start Recording';
+            
+            // Simulate recording stop
+            console.log('Recording stopped');
+            alert('Recording saved! You can now play it back or record again.');
+        }
+
+        function playRecording() {
+            if (!recording) {
+                alert('Playing back your recording...');
+                // In a real app, this would play the actual recording
+            }
+        }
+
+        // Initialize
+        updateTimer();
+    </script>
+</body>
+</html>
